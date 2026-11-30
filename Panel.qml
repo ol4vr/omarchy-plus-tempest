@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -757,7 +758,7 @@ Panel {
               height: Style.space(18)
               anchors.verticalCenter: parent.verticalCenter
               radius: Math.min(4, Style.cornerRadius)
-              color: !root.savingLocation && clearLocationArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Color.accent) : "transparent"
+              color: !root.savingLocation && clearLocationArea.containsMouse ? Style.hoverFillFor(root.bar.foreground, Commons.Color.accent) : "transparent"
 
               Text {
                 anchors.centerIn: parent
@@ -859,7 +860,7 @@ Panel {
             width: parent.width
             height: suggestionRow.implicitHeight + Style.space(12)
             radius: Style.cornerRadius
-            color: index === root.suggestionIndex ? Style.hoverFillFor(root.bar.foreground, Color.accent) : "transparent"
+            color: index === root.suggestionIndex ? Style.hoverFillFor(root.bar.foreground, Commons.Color.accent) : "transparent"
 
             Row {
               id: suggestionRow
@@ -870,7 +871,7 @@ Panel {
 
               Text {
                 text: modelData.name
-                color: index === root.suggestionIndex ? Style.hoverStateColor(root.bar.foreground, Color.accent) : root.bar.foreground
+                color: index === root.suggestionIndex ? Style.hoverStateColor(root.bar.foreground, Commons.Color.accent) : root.bar.foreground
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.body
               }
@@ -984,7 +985,7 @@ Panel {
 
           Text {
             text: ""
-            color: Color.accent
+            color: Commons.Color.accent
             font.family: root.bar.fontFamily
             font.pixelSize: Style.font.title
           }
@@ -1074,7 +1075,7 @@ Panel {
 
           Text {
             text: ""
-            color: Color.accent
+            color: Commons.Color.accent
             font.family: root.bar.fontFamily
             font.pixelSize: Style.font.title
           }
@@ -1173,7 +1174,7 @@ Panel {
 
           Text {
             text: ""
-            color: Color.accent
+            color: Commons.Color.accent
             font.family: root.bar.fontFamily
             font.pixelSize: Style.font.title
           }
@@ -1255,7 +1256,7 @@ Panel {
 
             Text {
               text: ""
-              color: Color.accent
+              color: Commons.Color.accent
               font.family: root.bar.fontFamily
               font.pixelSize: Style.font.title
             }
@@ -1306,7 +1307,7 @@ Panel {
                     anchors.verticalCenter: parent.verticalCenter
                     horizontalAlignment: Text.AlignHCenter
                     text: modelData.icon
-                    color: Color.accent
+                    color: Commons.Color.accent
                     font.family: root.bar.fontFamily
                     font.pixelSize: Style.font.title
                   }
@@ -1356,7 +1357,7 @@ Panel {
 
           Text {
             text: "󰌪"
-            color: Color.accent
+            color: Commons.Color.accent
             font.family: root.bar.fontFamily
             font.pixelSize: Style.font.title
           }
@@ -1407,7 +1408,7 @@ Panel {
                 font.letterSpacing: 0.7
               }
               Text {
-                text: root.airQuality.aqi
+                text: root.airQuality.aqi ?? ""
                 color: root.semanticColor(root.airQuality.level)
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.title
@@ -1425,7 +1426,7 @@ Panel {
               Text {
                 id: aqiCategory
                 anchors.centerIn: parent
-                text: root.airQuality.category.toUpperCase()
+                text: (root.airQuality.category || "").toUpperCase()
                 color: root.semanticColor(root.airQuality.level)
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.caption
